@@ -562,7 +562,7 @@ launch_comfyui() {
   fi
 
   # Optimization for memory fragmentation and allocation
-  if [ -f "/usr/lib/x86_64-linux-gnu/libjemalloc.so.2" ]; then
+  if [[ "${COMFYUI_JEMALLOC:-1}" != "0" ]] && [ -f "/usr/lib/x86_64-linux-gnu/libjemalloc.so.2" ]; then
     export LD_PRELOAD="/usr/lib/x86_64-linux-gnu/libjemalloc.so.2${LD_PRELOAD:+:$LD_PRELOAD}"
     # Aggressive decay and background threads for cleanup
     export MALLOC_CONF="background_thread:true,metadata_thp:disabled,dirty_decay_ms:5000,muzzy_decay_ms:5000"
